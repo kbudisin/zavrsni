@@ -1,0 +1,62 @@
+.container {
+  display: flex;
+  flex-direction: column; 
+
+  background-image: url('https://www.kasonline.eu/wp-content/uploads/2022/02/hnl_0-1210x642.jpg'); 
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-attachment: fixed; 
+  background-color: rgba(255, 255, 255, 0.7); 
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f2f2f2;
+  padding: 10px;
+}
+
+.nav-item {
+  list-style: none;
+  display: inline;
+  margin-right: 20px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+}
+
+.content {
+  flex: 1; 
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  padding-top: 10px;
+}
+
+.tablica-container {
+  width: 80%; 
+  display: flex;
+  justify-content: space-between; 
+  padding: 10px;
+}
+
+.tablica{
+  width: 50%;
+}
+.strijelci {
+  width: 45%; 
+  justify-content: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center; 
+}
+
+.logout-btn {
+  align-self: flex-end;
+}
+

@@ -1,0 +1,41 @@
+table {
+    width: 80%; 
+    margin: auto; 
+    border-collapse: collapse; 
+    background-color: rgba(220, 220, 220, 0.95);
+  }
+  
+  th, td {
+    border: 1px solid #ddd; 
+    padding: 8px; 
+    text-align: left; 
+  }
+  
+  th {
+    background-color: #f2f2f2; 
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    width: calc(100% / 8);
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f2f2f2; 
+  }
+  td{
+    padding: 8px;
+   width: calc(100% / 8);
+  }
+
+  thead {
+    display: grid;
+  }
+  th {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  th.edit-header {
+    width: auto; 
+  }

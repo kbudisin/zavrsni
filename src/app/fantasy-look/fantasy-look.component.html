@@ -1,0 +1,91 @@
+<div class="fantasy-look-wrapper">
+  <div class="gameweek-info">
+    <h2 >GameWeek Points</h2>
+    <p>{{ userDraft?.gameweekPoints }}</p>
+  </div>
+  <div class="draft-container">
+    <div class="field">
+      <div class="formation">
+  
+        <div class="goalkeeper">
+          <div class="player-placeholder" *ngIf="!goalkeeper">
+            <p>GK</p>
+          </div>
+          <div class="player" *ngIf="goalkeeper">
+            <img [src]="goalkeeper.picture" alt="Goalkeeper">
+            <p class="player-name">{{ formatPlayerName(goalkeeper.name) }}</p>
+            <p class="gameweek-points">{{ goalkeeper.gameWeekPoints }}</p>
+          </div>
+        </div>
+  
+        <div class="defenders">
+          <div class="player-container" *ngFor="let placeholder of [1,2,3,4]; let i = index">
+            <div class="player" *ngIf="defenders[i]; else placeholderContent">
+              <img [src]="defenders[i].picture" alt="Defender">
+              <p class="player-name">{{ formatPlayerName(defenders[i].name) }}</p>
+              <p class="gameweek-points">{{ defenders[i].gameWeekPoints }}</p>
+            </div>
+            <ng-template #placeholderContent>
+              <div class="player-placeholder">
+                <p>DEF</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+  
+        <div class="midfielders">
+          <div class="player-container" *ngFor="let placeholder of [1,2,3,4]; let i = index">
+            <div class="player" *ngIf="midfielders[i]; else placeholderContent">
+              <img [src]="midfielders[i].picture" alt="Midfielder">
+              <p class="player-name">{{ formatPlayerName(midfielders[i].name) }}</p>
+              <p class="gameweek-points">{{ midfielders[i].gameWeekPoints }}</p>
+            </div>
+            <ng-template #placeholderContent>
+              <div class="player-placeholder">
+                <p>MID</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+  
+        <div class="forwards">
+          <div class="player-container" *ngFor="let placeholder of [1,2]; let i = index">
+            <div class="player" *ngIf="forwards[i]; else placeholderContent">
+              <img [src]="forwards[i].picture" alt="Forward">
+              <p class="player-name">{{ formatPlayerName(forwards[i].name) }}</p>
+              <p class="gameweek-points">{{ forwards[i].gameWeekPoints }}</p>
+            </div>
+            <ng-template #placeholderContent>
+              <div class="player-placeholder">
+                <p>FWD</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="player-table">
+      <div class="draft-header" *ngIf="userDraft?.userId == userId">
+        <p>Change name</p>
+        <input [(ngModel)]="draftName" [readonly]="!isEditingName" />
+        <button *ngIf="!isEditingName" (click)="toggleEditName()">Edit</button>
+        <button *ngIf="isEditingName" (click)="saveDraftName()">Save</button>
+      </div>
+      <h3>All Drafts</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Total Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let draft of allDrafts" (click)="loadDraft(draft)">
+            <td>{{ draft.name }}</td>
+            <td>{{ draft.totalPoints }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>  
+  </div>
+</div>

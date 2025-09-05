@@ -1,0 +1,77 @@
+.container {
+    display: flex;
+    flex-direction: column; 
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f2f2f2;
+    padding: 10px;
+  }
+  
+  .nav-item {
+    list-style: none;
+    display: inline;
+    margin-right: 20px;
+  }
+  
+  .nav-link {
+    text-decoration: none;
+    color: #333;
+  }
+  
+  .content {
+    width: 100%;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 20%;
+  }
+
+  .logout-btn {
+    align-self: flex-end;
+  }
+  .club-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px; 
+    text-align: center;
+  }
+  
+  .club-details {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .club-details img {
+    margin-right: 10px; 
+  }
+  
+  .coach-details {
+    margin-top: 10px;
+    margin-left: 5%;
+  }
+  .button{
+    margin-top: 10px;
+    margin-left: 5%;
+  }
+  .prikaz table {
+    width: 60%;
+    border-collapse: collapse;
+    padding-right: 5%;
+  }
+  
+  .prikaz th,
+  .prikaz td {
+    border: 1px solid #dddddd;
+    text-align: center;
+    padding: 8px;
+  }
+  
+  .prikaz th {
+    background-color: #f2f2f2;
+  }

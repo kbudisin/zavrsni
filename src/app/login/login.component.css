@@ -1,0 +1,37 @@
+.container {
+    background-image: url('https://hrsport.hr/wp-content/uploads/2023/11/Panini-HNL.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .login-form {
+    background-color: rgba(255, 255, 255, 0.3); 
+    padding: 20px;
+    border-radius: 10px;
+    width: 30%;
+    height: 60%;
+  }
+  h1, label, input, button {
+    width: 35%; 
+    margin-bottom: 20px; 
+    height: 20%;
+  }
+  label{
+    font-size: 35px;
+  }
+  input{
+    font-size: 25px;
+    height: 40px;
+  }
+  button{
+    font-size: 35px;
+  }
+  p{
+    font-size: 35px;
+    color: rgb(0, 0, 0);
+  }

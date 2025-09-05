@@ -1,0 +1,27 @@
+<tr *ngIf="c ">
+    <td>{{  i + 1 }}</td>
+    <td><img [src]="c.logo" alt="Logo" width="50" height="50"></td>
+    <td>{{ c.name }}</td>
+    <td>{{ c.gamesPlayed}}</td>
+    <td>{{ c.wins}}</td>
+    <td>{{ c.draws }}</td>
+    <td>{{ c.lost }}</td>
+    <td>{{ c.points }}</td>
+    <td *ngIf="user?.role === 'admin'">
+      <div *ngIf="edit ">
+        <label>P:</label>
+        <input type="number" [(ngModel)]="newPobjede">
+        <br />
+        <label>N:</label>
+        <input type="number" [(ngModel)]="newNerijeseno">
+        <br />
+        <label>I:</label>
+        <input type="number" [(ngModel)]="newPorazi">
+        <br />
+        <button (click)="onConfirmEdit()">Confirm</button>
+      </div>
+      <button (click)="onEnterEdit()"> {{ edit ? "Cancel" : "Edit" }} </button>
+    </td>
+    <hr>
+</tr>
+<tr *ngIf="c"><td colspan="9"><hr></td></tr>

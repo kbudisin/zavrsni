@@ -1,0 +1,22 @@
+
+    <h1>Registracija</h1>
+    <form [formGroup]="registerForm" (submit)="onSubmit()">
+      <label for="username">Korisničko ime:</label><br/>
+      <input type="text" id="username" name="username" formControlName="username" ><br/><br/>
+
+      <label for="pass">Lozinka:</label><br/>
+      <input type="password" id="pass" name="pass" formControlName="pass" ><p *ngIf="passErr">{{passErr}}</p><br/><br/>
+
+      <label for="pass2">Ponovi lozinku:</label><br/>
+      <input type="password" id="pass2" name="pass2" formControlName="pass2" ><p *ngIf="passErr">{{passErr}}</p><br/><br/>
+
+      <label for="name">Ime:</label><br/>
+      <input type="text" id="name" name="name" formControlName="name" ><br/><br/>
+
+      <label for="email">E-mail:</label><br/>
+      <input type="email" id="email" name="email" formControlName="email"><br/><br/>
+      <p *ngIf="type">Uspjesno registriranje</p>
+      <button type="submit" [disabled]="!registerForm.valid">Registriraj se</button>
+      <button [routerLink]="'/login'">Back</button>
+    </form>
+

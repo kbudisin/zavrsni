@@ -1,0 +1,22 @@
+<table>
+    <thead><h1>Najbolji strijelci</h1>
+      <tr>
+        <th>#</th>
+        <th>Igrač</th>
+        <th>Tim</th>
+        <th>Golovi</th>
+        <th>Asistencije</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of players | async ; let i = index">
+            <td class="broj">{{  i + 1 }}</td>
+            <td class="tekst"><img [src]="p.country" alt="Logo" width="10" height="10">{{p.name}}
+              <img [src]="p.picture" class="player-image" width="30" height="30">
+            </td>
+            <td class="tekst"> {{ p.clubId | klubIme | async}}</td>
+            <td >{{ p.goals }}</td>
+            <td >{{ p.asists }}</td>
+        </tr>
+    </tbody>
+</table>

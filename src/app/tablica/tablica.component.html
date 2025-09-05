@@ -1,0 +1,24 @@
+
+<table>
+  <thead> <h1>HNL</h1>
+    <tr>
+      <th>#</th>
+      <th>Grb</th>
+      <th>Ime kluba</th>
+      <th>OS</th>
+      <th>P</th>
+      <th>N</th>
+      <th>I</th>
+      <th>Bodovi</th>
+      <th *ngIf="user?.role === 'admin'"> Edit</th>
+    </tr>
+  </thead>
+  <tbody>
+  <app-tablica-redak *ngFor="let c of clubs | async; let i = index"
+  [c] = "c"
+  [i] = "i" 
+  [user] = "user"
+  >
+  </app-tablica-redak>
+  </tbody>
+</table>

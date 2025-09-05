@@ -1,0 +1,24 @@
+<tbody *ngIf="games | async as gameList">
+  <ng-container *ngFor="let game of gameList; let i = index">
+    <ng-container *ngIf="i === 0 || gameList[i - 1]?.gameWeek !== game.gameWeek">
+      <tr>
+        <td colspan="11" style="text-align: center; font-weight: bold;">Kolo {{ game.gameWeek }}</td>
+      </tr>
+    </ng-container>
+    <tr>
+      <td>{{ game.gameDate | date }}</td>
+      <td class="spacer"></td>
+      <td>{{ game.gameTime }}</td>
+      <td class="spacer"></td>
+      <td><img [src]="game.homeId | klubLogo | async" alt="Klub Logo" width="40" height="40"></td>
+      <td>{{ game.homeId | klubIme | async }}</td>
+      <td class="spacer">SKR</td>
+      <td class="spacer"></td>
+      <td><img [src]="game.awayId | klubLogo | async" alt="Klub Logo" width="40" height="40"></td>
+      <td>{{ game.awayId | klubIme | async }}</td>
+    </tr>
+    <tr *ngIf="gameList[i + 1]?.gameWeek !== game.gameWeek && i !== gameList.length - 1">
+      <td colspan="11"><hr></td>
+    </tr>
+  </ng-container>
+</tbody>
